@@ -315,3 +315,71 @@ All 15 tasks complete. The app includes:
   - `src/hooks/useSearch.js` now uses `allProducts` from adapter.
 - Build verification after changes:
   - `npm run build` - pass (production build succeeds).
+
+## Session 7 — 2026-02-07 (v1.1: Educational / Onboarding Features)
+
+### Completed
+
+**Session A (Foundation):**
+- **Task 16:** Added educational constants to `src/utils/constants.js`
+  - `PRODUCT_TYPE_CARDS` — 3 objects (reference/biosimilar/interchangeable) with title, subtitle, description, color
+  - `INTERCHANGEABILITY_LABELS` — eligible/notEligible with label + description text
+- **Task 17:** Extracted `getBadgeType()` from 5 component files into `src/utils/formatters.js`
+  - Removed duplication from SearchBar, ResultCard, ProductDetail, BiosimilarGroup, CompareView
+
+**Session B (Core Components):**
+- **Task 18:** Created `ProductTypePipeline` component (`src/components/ui/ProductTypePipeline.jsx`)
+  - 3-card visual progression: Reference → Biosimilar → Interchangeable
+  - Color-coded left borders (violet/emerald/amber) matching Badge system
+  - Unique icon per type (star, sparkles, arrows-rotate)
+  - Arrow connectors: right-pointing on desktop, down-pointing on mobile
+  - Tooltip on subtitle text (351(a), 351(k)) linking to GLOSSARY
+  - Framer Motion staggered entrance (0.08s per card, 250ms fade+slide)
+- **Task 19:** Integrated pipeline into Home.jsx
+  - "What is the Purple Book?" section below search hint text
+  - Inside existing max-w-2xl container for consistent width
+- **Task 20:** Created `InterchangeabilityIndicator` component (`src/components/ui/InterchangeabilityIndicator.jsx`)
+  - Interchangeable products: emerald shield-check icon + "Pharmacy-level substitution eligible"
+  - Non-interchangeable biosimilars: stone info icon + "Prescriber decision required"
+  - Reference products: returns null
+  - `size="sm"` (text-xs) for ResultCard rows, `size="lg"` (text-sm + callout box) for ProductDetail
+  - Tooltip on label text linking to GLOSSARY definitions
+
+**Session C (Integration):**
+- **Task 21:** Added InterchangeabilityIndicator to ResultCard ProductRow
+  - Renders below name+badge line for biosimilar/interchangeable products
+- **Task 22:** Added InterchangeabilityIndicator to ProductDetail
+  - Renders inside header card with lg callout box (emerald for interchangeable, stone for biosimilar)
+- **Task 23:** Created `GuideBanner` component (`src/components/ui/GuideBanner.jsx`)
+  - Dismissible info banner explaining badge colors and grouping
+  - localStorage persistence via `pb-guide-dismissed` key
+  - AnimatePresence for smooth enter/exit
+  - Styled: violet-50 bg, violet-400 left border accent
+- **Task 24:** Integrated GuideBanner into SearchResults above FilterPanel
+
+**Session D (Polish + QA):**
+- **Task 25:** Mobile responsive — all new components use mobile-first Tailwind classes
+- **Task 26:** Animations — all under 400ms, covered by existing MotionConfig reducedMotion
+- **Task 27:** Final QA
+  - `npx eslint src/` — 0 errors, 0 warnings
+  - `npx prettier --write src/` — 1 file reformatted (GuideBanner), 30 unchanged
+  - `npm run build` — clean (416 modules, 2.12s)
+
+### Files Created
+- `src/components/ui/ProductTypePipeline.jsx`
+- `src/components/ui/InterchangeabilityIndicator.jsx`
+- `src/components/ui/GuideBanner.jsx`
+
+### Files Modified
+- `src/utils/constants.js` — PRODUCT_TYPE_CARDS, INTERCHANGEABILITY_LABELS
+- `src/utils/formatters.js` — getBadgeType() extraction
+- `src/components/search/SearchBar.jsx` — import getBadgeType
+- `src/components/search/ResultCard.jsx` — import getBadgeType + InterchangeabilityIndicator
+- `src/pages/ProductDetail.jsx` — import getBadgeType + InterchangeabilityIndicator
+- `src/components/product/BiosimilarGroup.jsx` — import getBadgeType
+- `src/components/compare/CompareView.jsx` — import getBadgeType
+- `src/pages/Home.jsx` — ProductTypePipeline integration
+- `src/pages/SearchResults.jsx` — GuideBanner integration
+
+### Next Session Should
+- Codex review pass (Session E) using handoff prompt in plan.md

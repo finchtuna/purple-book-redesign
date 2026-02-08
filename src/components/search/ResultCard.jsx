@@ -2,14 +2,9 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Badge } from '../ui/Badge';
 import { DosageIcons } from '../product/DosageIcons';
-import { formatDate } from '../../utils/formatters';
+import { formatDate, getBadgeType } from '../../utils/formatters';
 import { useCompare } from '../../hooks/useCompare';
-
-function getBadgeType(product) {
-  if (product.is_interchangeable) return 'interchangeable';
-  if (product.is_biosimilar) return 'biosimilar';
-  return 'reference';
-}
+import { InterchangeabilityIndicator } from '../ui/InterchangeabilityIndicator';
 
 /**
  * @param {{ product: import('../../data/products.json')[number] }} props
@@ -31,6 +26,7 @@ function ProductRow({ product }) {
             </span>
             <Badge type={getBadgeType(product)} />
           </div>
+          <InterchangeabilityIndicator product={product} size="sm" />
           <p className="mt-0.5 text-xs text-stone-500 sm:text-sm">
             {product.proper_name}
             <span className="mx-1 sm:mx-1.5">&middot;</span>

@@ -2,14 +2,8 @@ import { useCompare } from '../../hooks/useCompare';
 import { EmptyState } from '../ui/EmptyState';
 import { Badge } from '../ui/Badge';
 import { Tooltip } from '../ui/Tooltip';
-import { formatDate } from '../../utils/formatters';
+import { formatDate, getBadgeType } from '../../utils/formatters';
 import { COMPARE_FIELDS } from '../../utils/constants';
-
-function getBadgeType(product) {
-  if (product.is_interchangeable) return 'interchangeable';
-  if (product.is_biosimilar) return 'biosimilar';
-  return 'reference';
-}
 
 function formatCellValue(product, field) {
   const value = product[field.key];

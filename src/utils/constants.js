@@ -76,6 +76,46 @@ export const FILTER_CATEGORIES = [
   },
 ];
 
+export const PRODUCT_TYPE_CARDS = [
+  {
+    type: 'reference',
+    title: 'Reference Product',
+    subtitle: '351(a)',
+    description:
+      'The original FDA-licensed biologic. All biosimilars are compared against this product.',
+    color: 'violet',
+  },
+  {
+    type: 'biosimilar',
+    title: 'Biosimilar',
+    subtitle: '351(k)',
+    description:
+      'A near-identical copy with no clinically meaningful differences from the reference product.',
+    color: 'emerald',
+  },
+  {
+    type: 'interchangeable',
+    title: 'Interchangeable',
+    subtitle: '351(k) + additional standards',
+    description:
+      'Can be substituted at the pharmacy without prescriber intervention, subject to state law.',
+    color: 'amber',
+  },
+];
+
+export const INTERCHANGEABILITY_LABELS = {
+  eligible: {
+    label: 'Pharmacy-level substitution eligible',
+    description:
+      'This interchangeable biosimilar may be substituted for the reference product at the pharmacy without prescriber intervention, subject to state pharmacy laws.',
+  },
+  notEligible: {
+    label: 'Prescriber decision required',
+    description:
+      'This biosimilar is highly similar to its reference product but has not been designated as interchangeable. Substitution requires prescriber authorization.',
+  },
+};
+
 export const GLOSSARY = {
   '351(a)':
     'A biological product licensed under Section 351(a) of the PHS Act. This is the original reference product.',

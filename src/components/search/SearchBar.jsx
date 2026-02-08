@@ -3,12 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useSearch } from '../../hooks/useSearch';
 import { Badge } from '../ui/Badge';
-
-function getBadgeType(product) {
-  if (product.is_interchangeable) return 'interchangeable';
-  if (product.is_biosimilar) return 'biosimilar';
-  return 'reference';
-}
+import { getBadgeType } from '../../utils/formatters';
 
 /**
  * @param {{ autoFocus?: boolean, size?: 'default' | 'large' }} props

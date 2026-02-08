@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { SearchBar } from '../components/search/SearchBar';
 import { PurpleBlob } from '../components/ui/PurpleBlob';
+import { ProductTypePipeline } from '../components/ui/ProductTypePipeline';
 
 const pageTransition = {
   initial: { opacity: 0, y: 8 },
@@ -40,6 +41,13 @@ export default function Home() {
         <p className="mt-4 text-center text-sm text-stone-400">
           Search by product name, proper name, BLA number, or applicant
         </p>
+
+        <div className="mt-12 w-full sm:mt-16">
+          <h2 className="mb-6 text-center text-lg font-semibold text-violet-900 sm:text-xl">
+            What is the Purple Book?
+          </h2>
+          <ProductTypePipeline />
+        </div>
       </div>
     </motion.div>
   );

@@ -6,6 +6,7 @@ import { SearchBar } from '../components/search/SearchBar';
 import { ResultCard } from '../components/search/ResultCard';
 import { FilterPanel } from '../components/search/FilterPanel';
 import { EmptyState } from '../components/ui/EmptyState';
+import { GuideBanner } from '../components/ui/GuideBanner';
 import { FILTER_CATEGORIES } from '../utils/constants';
 
 function buildEmptyFilters() {
@@ -102,6 +103,9 @@ export default function SearchResults() {
 
       {!isSearching && results.length > 0 && (
         <>
+          <div className="mb-4">
+            <GuideBanner />
+          </div>
           <div className="mb-6">
             <FilterPanel
               results={results}

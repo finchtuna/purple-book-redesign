@@ -1,12 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Badge } from '../ui/Badge';
-
-function getBadgeType(product) {
-  if (product.is_interchangeable) return 'interchangeable';
-  if (product.is_biosimilar) return 'biosimilar';
-  return 'reference';
-}
+import { getBadgeType } from '../../utils/formatters';
 
 /**
  * @param {{

@@ -6,13 +6,8 @@ import { Tooltip } from '../components/ui/Tooltip';
 import { EmptyState } from '../components/ui/EmptyState';
 import { BiosimilarGroup } from '../components/product/BiosimilarGroup';
 import { useCompare } from '../hooks/useCompare';
-import { formatDate } from '../utils/formatters';
-
-function getBadgeType(product) {
-  if (product.is_interchangeable) return 'interchangeable';
-  if (product.is_biosimilar) return 'biosimilar';
-  return 'reference';
-}
+import { InterchangeabilityIndicator } from '../components/ui/InterchangeabilityIndicator';
+import { formatDate, getBadgeType } from '../utils/formatters';
 
 /**
  * @param {{ label: string, children: import('react').ReactNode }} props
@@ -123,6 +118,11 @@ export default function ProductDetail() {
               </span>
             </button>
           </div>
+          {(product.is_biosimilar || product.is_interchangeable) && (
+            <div className="mt-3">
+              <InterchangeabilityIndicator product={product} size="lg" />
+            </div>
+          )}
         </div>
 
         <dl className="grid grid-cols-1 gap-3 px-4 py-4 sm:grid-cols-2 sm:gap-4 sm:px-6 sm:py-5">

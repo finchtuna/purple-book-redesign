@@ -61,10 +61,13 @@ purple-book-redesign/
 │   │       ├── Badge.jsx            ← reusable status badges (351a, 351k, interchangeable)
 │   │       ├── Chip.jsx             ← filter chip component
 │   │       ├── EmptyState.jsx       ← friendly empty/no-results with blob animation
-│   │       └── Tooltip.jsx          ← inline glossary tooltip (replaces separate page)
+│   │       ├── Tooltip.jsx          ← inline glossary tooltip (replaces separate page)
+│   │       ├── ProductTypePipeline.jsx ← v1.1: 3-card educational explainer (Reference → Biosimilar → Interchangeable)
+│   │       ├── InterchangeabilityIndicator.jsx ← v1.1: pharmacy substitution status indicator
+│   │       └── GuideBanner.jsx      ← v1.1: dismissible search results guide (localStorage persisted)
 │   └── utils/
-│       ├── constants.js    ← license types, badge colors, filter options
-│       └── formatters.js   ← date formatting, name normalization
+│       ├── constants.js    ← license types, badge colors, filter options, educational content constants
+│       └── formatters.js   ← date formatting, name normalization, getBadgeType() shared utility
 ├── docs/
 │   ├── plan.md
 │   ├── progress.md
@@ -212,4 +215,61 @@ When starting new session:
 4. Resume from where docs/progress.md indicates
 
 ## Current Focus
-Task 1: Project scaffold + Vite + Tailwind + routing setup
+v1.1 educational features complete (Tasks 16–27). Pending Codex review pass.
+
+## v1.1 Changes (Educational / Onboarding Features)
+
+### What was added and why
+The app assumed users already know what "reference product", "biosimilar", and "interchangeable" mean. For a portfolio piece viewed by hiring managers or non-clinical reviewers, this is a problem. v1.1 adds three educational features:
+
+### 1. Homepage "What is the Purple Book?" section
+- **Component:** `src/components/ui/ProductTypePipeline.jsx`
+- 3 color-coded cards below the search bar explaining the product type pipeline:
+  - Reference Product (violet) → Biosimilar (emerald) → Interchangeable (amber)
+- Arrow connectors between cards (horizontal on desktop, vertical on mobile)
+- Tooltips on subtitle text link to existing GLOSSARY definitions
+- Staggered Framer Motion entrance animation
+- **Integrated in:** `src/pages/Home.jsx`
+
+### 2. Interchangeability indicator on product cards and detail pages
+- **Component:** `src/components/ui/InterchangeabilityIndicator.jsx`
+- For interchangeable products: green shield-check icon + "Pharmacy-level substitution eligible"
+- For non-interchangeable biosimilars: muted info icon + "Prescriber decision required"
+- For reference products: renders nothing
+- Two sizes: `sm` (inline in search results) and `lg` (callout box on detail page)
+- Tooltip on label text links to GLOSSARY
+- **Integrated in:** `src/components/search/ResultCard.jsx` (ProductRow) and `src/pages/ProductDetail.jsx`
+
+### 3. Dismissible guide banner on search results
+- **Component:** `src/components/ui/GuideBanner.jsx`
+- Explains badge colors and grouping logic to first-time users
+- Dismissible with X button, persisted via `localStorage` key `pb-guide-dismissed`
+- AnimatePresence for smooth collapse on dismiss
+- **Integrated in:** `src/pages/SearchResults.jsx` (above FilterPanel)
+
+### Code cleanup included
+- Extracted `getBadgeType()` from 5 component files into `src/utils/formatters.js`
+- Added `PRODUCT_TYPE_CARDS` and `INTERCHANGEABILITY_LABELS` constants to `src/utils/constants.js`
+
+### Codex Review Checklist
+```
+1. Verify ProductTypePipeline renders 3 cards with arrow connectors, stacks
+   vertically on 375px mobile, and all Tooltip terms resolve from GLOSSARY
+2. Verify InterchangeabilityIndicator shows green shield + "Pharmacy-level
+   substitution eligible" for is_interchangeable products, muted "Prescriber
+   decision required" for non-interchangeable biosimilars, and returns null
+   for reference products
+3. Verify GuideBanner respects localStorage dismissal (set
+   pb-guide-dismissed=true in devtools, reload, confirm banner stays hidden)
+4. Confirm getBadgeType is imported from utils/formatters.js in all 5
+   consuming files with no local duplicates remaining
+5. Confirm all new constants (PRODUCT_TYPE_CARDS, INTERCHANGEABILITY_LABELS)
+   are in constants.js with no hardcoded strings in components
+6. Check mobile responsiveness at 375px for: Home pipeline, ResultCard
+   indicator, ProductDetail callout, GuideBanner
+7. Verify all animations use Framer Motion, none exceed 400ms
+8. Run `npx eslint src/` and `npx prettier --check src/` — fix any issues
+9. Spot-check 2 interchangeable + 2 non-interchangeable biosimilars for
+   correct indicators
+10. No unused imports, dead code, or console.logs in new/modified files
+```
