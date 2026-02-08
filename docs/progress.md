@@ -383,3 +383,85 @@ All 15 tasks complete. The app includes:
 
 ### Next Session Should
 - Codex review pass (Session E) using handoff prompt in plan.md
+
+## Session 8 - 2026-02-08 (Codex v1.1 Review Checklist + Fixes)
+
+### Startup Verification
+- Ran `npm run dev` first. The direct command timed out in this shell (long-running process), so I validated startup by launching Vite on `127.0.0.1:5174` and confirming `DEV_SERVER_LISTENING=True`.
+
+### Codex Review Checklist (v1.1 Changes)
+1. **ProductTypePipeline render/stack/tooltips** - **FAIL -> FIXED**
+   - Verified 3 cards and mobile vertical stacking at 375px.
+   - Found one tooltip mismatch: interchangeability subtitle text (`351(k) + additional standards`) did not map to `GLOSSARY`.
+   - Fix:
+     - Added `tooltipTerm` to `PRODUCT_TYPE_CARDS` and set interchangeability card to `tooltipTerm: 'interchangeable'` in `src/utils/constants.js`.
+     - Updated `ProductTypePipeline` to pass `card.tooltipTerm || card.subtitle` to `Tooltip` in `src/components/ui/ProductTypePipeline.jsx`.
+   - Re-verified at 375px: 3 cards, connectors present, and all 3 subtitle tooltip triggers render.
+
+2. **InterchangeabilityIndicator behavior** - **PASS**
+   - Logic audit in `src/components/ui/InterchangeabilityIndicator.jsx`:
+     - Interchangeable -> green shield + "Pharmacy-level substitution eligible".
+     - Non-interchangeable biosimilar -> muted info + "Prescriber decision required".
+     - Non-biosimilar/non-interchangeable (reference products) -> `null`.
+
+3. **GuideBanner localStorage dismissal** - **PASS**
+   - Verified `pb-guide-dismissed` key is read on mount and set on dismiss in `src/components/ui/GuideBanner.jsx`.
+   - Browser check:
+     - Banner visible by default.
+     - After setting `localStorage.pb-guide-dismissed='true'` and reload, banner remains hidden.
+
+4. **getBadgeType centralization in 5 consumers** - **PASS**
+   - Confirmed `getBadgeType` is imported from `src/utils/formatters.js` in:
+     - `src/components/search/SearchBar.jsx`
+     - `src/components/search/ResultCard.jsx`
+     - `src/pages/ProductDetail.jsx`
+     - `src/components/product/BiosimilarGroup.jsx`
+     - `src/components/compare/CompareView.jsx`
+   - No local duplicate `getBadgeType` functions remain.
+
+5. **Constants extraction (no hardcoded labels in components)** - **PASS**
+   - `PRODUCT_TYPE_CARDS` and `INTERCHANGEABILITY_LABELS` exist in `src/utils/constants.js`.
+   - `ProductTypePipeline` and `InterchangeabilityIndicator` consume these constants rather than hardcoded card/indicator label text.
+
+6. **Mobile responsiveness @ 375px** - **PASS**
+   - Browser checks at 375x812 for:
+     - Home pipeline
+     - ResultCard indicator
+     - ProductDetail indicator callout
+     - GuideBanner
+   - All rendered without horizontal overflow (`scrollWidth === innerWidth` for tested pages/components).
+
+7. **Animation checks (Framer Motion + <= 400ms)** - **PASS**
+   - New v1.1 animated elements use Framer Motion (`ProductTypePipeline`, `GuideBanner`).
+   - Verified durations/staggers are within spec:
+     - `duration: 0.25`, `staggerChildren: 0.08` (and existing result stagger `0.04`).
+     - No v1.1 motion durations exceed 400ms.
+
+8. **Lint + Prettier** - **PASS**
+   - `npx eslint src/` -> pass (0 errors, 0 warnings)
+   - `npx prettier --check src/` -> pass
+
+9. **Spot-check 2 interchangeable + 2 non-interchangeable biosimilars** - **FAIL -> FIXED**
+   - Initial check found mismatch for `BLA 761274` (Yesafili) on detail page due canonical BLA record selection favoring older non-supplement rows in `src/data/products.js`.
+   - Fix:
+     - Updated canonical selector in `src/data/products.js` to prioritize latest `approval_date`, then supplement rows on same date, then stable tie-breakers.
+   - Re-verified product pages:
+     - Interchangeable: `761362`, `761333` -> eligible label shown.
+     - Non-interchangeable: `761274`, `125544` -> prescriber-required label shown.
+     - Reference: `125057` -> no indicator shown.
+
+10. **Unused imports / dead code / console logs** - **PASS**
+    - `npx eslint src/` clean.
+    - `rg "console\\." src` shows no logging statements.
+    - No dead/unused imports introduced in modified files.
+
+### Files Modified In Session 8
+- `src/utils/constants.js`
+- `src/components/ui/ProductTypePipeline.jsx`
+- `src/data/products.js`
+
+### Summary
+- Checklist status after fixes: **10/10 passing**
+- Two issues were found and resolved:
+  - Tooltip glossary mismatch in pipeline interchangeability subtitle.
+  - Canonical BLA record selection causing incorrect interchangeability indicator for certain products.

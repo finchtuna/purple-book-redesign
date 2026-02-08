@@ -1,28 +1,31 @@
 import rawProducts from './products.json';
 
-function scoreProductRecord(product) {
-  let score = 0;
-
-  // Prefer original entries over supplements for BLA-level canonical views.
-  if (!product.supplement_number) score += 100;
-  if (product.is_reference_product) score += 20;
-  if (product.is_interchangeable) score += 10;
-  if (product.approval_date) score += 5;
-
-  return score;
+function getDateValue(product) {
+  if (!product.approval_date) return Number.NEGATIVE_INFINITY;
+  const time = Date.parse(product.approval_date);
+  return Number.isNaN(time) ? Number.NEGATIVE_INFINITY : time;
 }
 
 function pickCanonicalRecord(records) {
   if (records.length === 1) return records[0];
 
   return records.slice().sort((a, b) => {
-    const scoreDiff = scoreProductRecord(b) - scoreProductRecord(a);
-    if (scoreDiff !== 0) return scoreDiff;
+    // Canonical BLA view should reflect the latest FDA record first.
+    const dateDiff = getDateValue(b) - getDateValue(a);
+    if (dateDiff !== 0) return dateDiff;
 
-    // Tie-break to oldest approval date (usually original licensure).
-    const dateA = a.approval_date || '9999-12-31';
-    const dateB = b.approval_date || '9999-12-31';
-    return dateA.localeCompare(dateB);
+    // On same date, prefer supplement rows because they are post-approval updates.
+    if (!!a.supplement_number !== !!b.supplement_number) {
+      return a.supplement_number ? -1 : 1;
+    }
+
+    // Keep reference products stable where applicable.
+    if (a.is_reference_product !== b.is_reference_product) {
+      return a.is_reference_product ? -1 : 1;
+    }
+
+    // Final deterministic tie-breaker.
+    return (a.proprietary_name || '').localeCompare(b.proprietary_name || '');
   })[0];
 }
 

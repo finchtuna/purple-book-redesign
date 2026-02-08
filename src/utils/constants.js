@@ -81,6 +81,7 @@ export const PRODUCT_TYPE_CARDS = [
     type: 'reference',
     title: 'Reference Product',
     subtitle: '351(a)',
+    tooltipTerm: '351(a)',
     description:
       'The original FDA-licensed biologic. All biosimilars are compared against this product.',
     color: 'violet',
@@ -89,6 +90,7 @@ export const PRODUCT_TYPE_CARDS = [
     type: 'biosimilar',
     title: 'Biosimilar',
     subtitle: '351(k)',
+    tooltipTerm: '351(k)',
     description:
       'A near-identical copy with no clinically meaningful differences from the reference product.',
     color: 'emerald',
@@ -97,6 +99,7 @@ export const PRODUCT_TYPE_CARDS = [
     type: 'interchangeable',
     title: 'Interchangeable',
     subtitle: '351(k) + additional standards',
+    tooltipTerm: 'interchangeable',
     description:
       'Can be substituted at the pharmacy without prescriber intervention, subject to state law.',
     color: 'amber',

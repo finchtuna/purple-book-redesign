@@ -115,7 +115,9 @@ export function ProductTypePipeline() {
                 {card.title}
               </h3>
               <p className="mt-0.5 text-xs text-stone-500">
-                <Tooltip term={card.subtitle}>{card.subtitle}</Tooltip>
+                <Tooltip term={card.tooltipTerm || card.subtitle}>
+                  {card.subtitle}
+                </Tooltip>
               </p>
               <p className="mt-2 text-sm leading-relaxed text-stone-600">
                 {card.description}
