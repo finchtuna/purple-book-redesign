@@ -1,13 +1,56 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Purple Book Redesign</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FDA Purple Book Quick-Check — Biosimilars &amp; Interchangeability</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="header-left">
+        <span class="title">FDA Purple Book Quick-Check</span>
+        <span class="meta" id="dataMeta"></span>
+      </div>
+      <button type="button" class="btn" id="printBtn">Print View</button>
+    </header>
+
+    <section class="controls" aria-label="Search and filter biologics">
+      <div class="control-row">
+        <div class="field field-search">
+          <label for="searchInput">Search Biologic, Generic, BLA #, or Manufacturer <span class="kbd">/</span></label>
+          <input type="search" id="searchInput" autocomplete="off" placeholder="e.g., Humira, adalimumab, Lantus, denosumab, 125057..." />
+        </div>
+        <div class="field">
+          <label for="statusSelect">Marketing Status</label>
+          <select id="statusSelect">
+            <option value="Active">Active Products Only</option>
+            <option value="all">All Statuses (incl. Discontinued)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="pills" id="typePills"></div>
+        <div class="legend">
+          <span class="dot green"></span> Interchangeable (pharmacy substitution eligible*) &nbsp;
+          <span class="dot purple"></span> Biosimilar &nbsp;
+          <span class="dot slate"></span> Reference
+        </div>
+      </div>
+    </section>
+
+    <section id="compareSlot"></section>
+    <main id="listRoot"></main>
+
+    <footer class="footer">
+      Built from public FDA Purple Book biologic licensing data (<span id="footerCount"></span>).
+      *Interchangeability allows pharmacy-level substitution without prescriber intervention subject to state pharmacy practice laws. Reference only — verify against the official <a href="https://purplebooksearch.fda.gov/" target="_blank" rel="noopener">FDA Purple Book</a>.
+    </footer>
+  </div>
+
+  <script src="data/purple_book.js"></script>
+  <script src="app.js"></script>
+</body>
 </html>

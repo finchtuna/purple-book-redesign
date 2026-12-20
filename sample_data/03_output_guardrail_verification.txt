@@ -1,0 +1,8 @@
+=== Verifying FDA Purple Book Dataset ===
+  Layer 1 (FDA Regulatory Invariants):  PASS
+  Layer 2 (Grouped BLA Integrity):      PASS
+  Layer 3 (Clinical Spot-Checks & JS):  PASS
+
+=== Negative Guardrail Test (Injected Illegal 351(a) Interchangeable Flag) ===
+  CAUGHT: Unexpectedly small dataset: 1 rows
+  CAUGHT: BLA 22505: interchangeable must also be biosimilar
