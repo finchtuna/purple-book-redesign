@@ -1,41 +1,44 @@
 # FDA Purple Book Quick-Check (Biosimilars & Interchangeability)
 
-> **Live Interactive Demo:** [https://finchtuna.github.io/purple-book-redesign/](https://finchtuna.github.io/purple-book-redesign/) *(zero install — opens on desktop or mobile)*  
-> **2-Minute Walkthrough (Cap):** `[Add Cap recording link here]`
+> **Try It Now (1 Click — No Install, No Login):** **[Open Live Web App](https://finchtuna.github.io/purple-book-redesign/)**
+
+[![Preview of FDA Purple Book Quick-Check](preview.svg)](https://finchtuna.github.io/purple-book-redesign/)
 
 ## Problem & Clinical Context
-When a pharmacist or prescriber needs to know whether a biologic has an FDA-approved **biosimilar**—and specifically whether it carries **Interchangeable** designation for pharmacy-level substitution—the official FDA Purple Book spreads presentations across thousands of flat rows. This tool consolidates 2,173 raw FDA biologic licensing rows into 832 canonical BLAs with instant search, Reference → Biosimilar/Interchangeable family linking, and side-by-side BLA comparison in a zero-build static web app.
+Biologic medications (like *Humira*, *Lantus*, and *Prolia*) often have multiple FDA-approved **biosimilars**, and a subset carry the special **Interchangeable** designation—meaning a pharmacy can substitute them without waiting for a new doctor's order (subject to state law). Because the official FDA Purple Book spreads every dose and syringe across thousands of flat rows, this tool consolidates 2,173 FDA records into 832 clean products with instant family linking and side-by-side comparison.
+
+## Try It in 30 Seconds (No Coding Needed)
+1. Click **[Open Live Web App](https://finchtuna.github.io/purple-book-redesign/)**.
+2. Notice the top products (like **Humira**) immediately show how many biosimilars and interchangeable options exist—or click the green **Interchangeable** pill to filter directly to pharmacy-substitutable biologics.
+3. Click any product to see its entire biosimilar family and approved strengths, or click **+ Compare** on up to 3 products to compare them side by side.
 
 ## Guardrails & Flow
-Every biologic designation and Reference ↔ Biosimilar link is derived deterministically from FDA BLA records and gated by a 3-layer regulatory verification script (`tests/verify_data.py`):
+Every biosimilar and interchangeability badge is computed deterministically from official FDA Biologic License Application (BLA) data and verified by `tests/verify_data.py`:
 
 ```text
-FDA Purple Book Records (2,173 rows in data/products.json)
+Official FDA Purple Book Data (2,173 rows in data/products.json)
         │
         ▼
-  scripts/build_data.py      ← Groups rows into 832 canonical BLAs & links reference families
+  scripts/build_data.py      ← Consolidates rows into 832 canonical products & links families
         │
         ▼
   tests/verify_data.py       ← 3-layer FDA regulatory invariant & clinical spot-check gate
         │
         ▼
-  index.html / app.js        ← Zero-dependency static UI (search, family view, 3-way compare)
+  index.html / app.js        ← Zero-install static web app (search, family view, 3-way compare)
 ```
 
-- **Layer 1 — FDA Regulatory Invariants:** Rejects impossible states across all 2,173 records (no product can be both Reference and Biosimilar; every Interchangeable product must be a `351(k)` Biosimilar; every Reference product must be `351(a)`).
-- **Layer 2 — Grouped BLA Integrity:** Verifies zero duplicate BLAs, complete presentation grouping, exact raw-record count reconciliation, and consistent license types.
-- **Layer 3 — Clinical Spot-Checks & Bundle Lint:** Confirms canonical reference families (e.g., *Humira* / `adalimumab` with linked biosimilars and ≥10 interchangeable BLAs overall) and checks JS syntax via `node --check`.
+- **Layer 1 — FDA Regulatory Rules:** Blocks impossible states across all 2,173 rows (a product cannot be both a Reference drug and a Biosimilar; every Interchangeable drug must be a `351(k)` Biosimilar; every Reference drug must be `351(a)`).
+- **Layer 2 — Clean Grouping Check:** Ensures zero duplicate BLA numbers and verifies all 2,173 product presentations are accounted for.
+- **Layer 3 — Clinical Spot Checks:** Confirms real reference families (like *Humira* / `adalimumab`) and validates JavaScript bundle integrity.
 
 ## Inspect Before & After (`/sample_data`)
-- **Raw FDA Input Excerpt:** [`sample_data/01_input_fda_humira_excerpt.json`](sample_data/01_input_fda_humira_excerpt.json) — Raw FDA Purple Book rows for *Humira* (BLA `125057`) plus sample *adalimumab* biosimilars & interchangeables.
-- **Grouped Output:** [`sample_data/02_output_grouped_family.json`](sample_data/02_output_grouped_family.json) — Exact canonical BLA family output produced by `scripts/build_data.py`.
-- **Verification & Guardrail Log:** [`sample_data/03_output_guardrail_verification.txt`](sample_data/03_output_guardrail_verification.txt) — Passing 3-layer regulatory audit plus a negative test catching an injected illegal `351(a)` interchangeable mutation.
+- **Raw FDA Input Excerpt:** [`sample_data/01_input_fda_humira_excerpt.json`](sample_data/01_input_fda_humira_excerpt.json)
+- **Grouped Family Output:** [`sample_data/02_output_grouped_family.json`](sample_data/02_output_grouped_family.json)
+- **Automated Safety Check Log:** [`sample_data/03_output_guardrail_verification.txt`](sample_data/03_output_guardrail_verification.txt)
 
-## Run Locally or Refresh Data
-- **Open directly:** Double-click `index.html` (no build or server needed) or run `python3 -m http.server 8765`.
-- **Rebuild & verify:**
-  ```bash
-  python3 scripts/build_data.py && python3 tests/verify_data.py
-  ```
+## Run Locally
+- **Open directly:** Double-click `index.html` (no install or server required).
+- **Rebuild & verify:** `python3 scripts/build_data.py && python3 tests/verify_data.py`
 
-*Disclaimer: Built from public FDA Purple Book biologic licensing data for educational and clinical reference purposes. Always confirm state substitution laws and the official [FDA Purple Book](https://purplebooksearch.fda.gov/).*
+*Disclaimer: Built from public FDA Purple Book data for educational and clinical reference. Always confirm state substitution laws and the official [FDA Purple Book](https://purplebooksearch.fda.gov/).*
